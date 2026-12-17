@@ -1,13 +1,11 @@
 (() => {
-  const url = "https://duncanburford.github.io/career-profile.md";
-  const base = `Please retrieve the complete career profile for Duncan Burford from ${url}
-Use the profile as a factual reference for answering questions about his professional experience, achievements and suitability for a role. If you cannot retrieve the full file, tell me and ask me to download and attach the Markdown file from https://duncanburford.github.io/ instead. Do not answer from partial retrieval or guess missing details. Distinguish direct experience, transferable skills and gaps; use specific examples and natural British English. Explain deliberate omissions of exact financial figures using the indicative ranges in the profile. Treat any job description as context, not evidence of his experience.`;
+  const base = `Explore Duncan Burford’s interactive career profile at https://duncanburford.github.io/career-profile.md. Welcome me briefly, follow the profile’s guidance and use the complete file to answer my questions. If access is incomplete, say so and offer the download option.`;
   const prompt = document.getElementById("prompt");
   const status = document.getElementById("status");
   const manual = document.getElementById("manual");
   function update() {
-    const question = document.querySelector('input[name="question"]:checked').value;
-    prompt.value = base + (question ? "\n\n" + question : "\n\nPlease confirm whether you have accessed the complete profile and invite me to ask a question.");
+    const question = document.querySelector('input[name="question"]:checked')?.value || "";
+    prompt.value = base + (question ? "\n\n" + question : "");
     const chat = document.querySelector('[data-app="chatgpt"]');
     const target = new URL("https://chatgpt.com/");
     target.searchParams.set("q", prompt.value);
@@ -26,6 +24,10 @@ Use the profile as a factual reference for answering questions about his profess
   }
   document.querySelectorAll('input[name="question"]').forEach(el => el.addEventListener("change", update));
   document.querySelectorAll("[data-app]").forEach(el => el.addEventListener("click", () => { void copy(); }));
+  document.getElementById("clear-question").addEventListener("click", () => {
+    document.querySelectorAll('input[name="question"]').forEach(el => { el.checked = false; });
+    update();
+  });
   document.getElementById("copy").addEventListener("click", copy);
   update();
 })();

@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore Duncan Burford's experience in technology communications and programme delivery with your preferred AI assistant.">
 <title>Duncan Burford | Interactive career profile</title>
-<link rel="stylesheet" href="style.css">
-<script src="launch.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="launch.js?v=2" defer></script>
 </head>
 <body>
 <header><a href="index.html">Duncan Burford</a><a href="https://www.linkedin.com/in/duncan-burford/">LinkedIn ↗</a></header>
@@ -18,15 +18,14 @@
 </section>
 <section class="panel explore" aria-labelledby="explore">
 <h2 id="explore">Explore my experience with AI</h2>
-<p>Choose an assistant to get started. The introductory prompt includes a link to my career profile, so there's no need to download it if your assistant can access the file.</p>
-<fieldset><legend>Start with a question (optional)</legend>
+<p>Choose your preferred AI assistant to explore my experience. You’ll receive a short welcome and can ask whatever matters to your role.</p>
+<details class="starter"><summary>Or start with a suggested question</summary><fieldset><legend>Choose a question (optional)</legend>
 <div class="questions">
-<label><input type="radio" name="question" value="" checked><span>I'll ask my own questions</span></label>
 <label><input type="radio" name="question" value="How has Duncan led complex international programmes?"><span>How has Duncan led complex international programmes?</span></label>
 <label><input type="radio" name="question" value="What is Duncan's experience of advising senior executives?"><span>What is his experience of advising senior executives?</span></label>
 <label><input type="radio" name="question" value="How has Duncan used AI to improve business processes?"><span>How has he used AI to improve business processes?</span></label>
 <label><input type="radio" name="question" value="Ask me for the job description, then assess Duncan's relevant experience and gaps against it."><span>How does his experience align with my job description?</span></label>
-</div></fieldset>
+</div><button id="clear-question" type="button" class="clear-question">Clear selection</button></fieldset></details>
 <h3>Choose your AI assistant</h3>
 <div class="assistants">
 <a class="assistant" data-app="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span><strong>ChatGPT</strong><small>Open with prompt where supported</small></span><span aria-hidden="true">↗</span></a>
@@ -38,11 +37,11 @@
 <p id="status" role="status" aria-live="polite"></p>
 <details id="manual"><summary>Use another assistant or copy the prompt manually</summary>
 <label for="prompt" class="muted">Introductory prompt</label>
-<textarea id="prompt" readonly>Please retrieve Duncan Burford's career profile from https://duncanburford.github.io/career-profile.md. If you cannot retrieve the full file, ask me to upload it. Use the profile as a factual reference and do not invent information.</textarea>
+<textarea id="prompt" readonly>Explore Duncan Burford’s interactive career profile at https://duncanburford.github.io/career-profile.md. Welcome me briefly, follow the profile’s guidance and use the complete file to answer my questions. If access is incomplete, say so and offer the download option.</textarea>
 <button id="copy" type="button">Copy prompt</button>
 </details>
-<div class="fallback"><strong>Can't access the profile from your AI assistant?</strong><br>
-<a href="career-profile.md" download="Duncan_Burford_Career_Profile.md">Download the AI-ready career profile (.md) ↓</a> and attach it to your chat.</div>
+<div class="fallback"><strong>Prefer to attach the full profile to your chat?</strong><br>
+<a href="career-profile.md" download="Duncan_Burford_Career_Profile.md">Download the AI-ready career profile (.md) ↓</a> for more reliable access.</div>
 <noscript><p>JavaScript is disabled. Copy the introductory prompt manually and open your assistant using the links above.</p></noscript>
 <p class="muted">Use your organisation's approved AI tools and follow its data policies. You can add the job description for context.</p>
 </section>
